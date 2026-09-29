@@ -1,0 +1,10 @@
+---
+# OpenViking → Hermes deployment storybook
+# This keeps the installation order explicit and matches the project documentation:
+# 1. create a dedicated Python environment for OpenViking
+# 2. install and validate OpenViking
+# 3. enable the systemd service
+# 4. configure and deploy Hermes with OpenViking memory enabled
+
+- import_playbook: install_openviking.yml
+- import_playbook: install_hermes.yml

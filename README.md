@@ -212,6 +212,11 @@ sudo systemctl status openviking
 7. Deploy Hermes (Kanban dashboard plugin is enabled by default) and verify memory-backed workflows.
 
 Automation note: `make deploy-all` now installs OpenViking before Hermes (`install_openviking.yml` runs before `install_hermes.yml`).
+For a single explicit storybook run, use:
+
+```bash
+make storybook
+```
 
 ```mermaid
 flowchart TD

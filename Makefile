@@ -3,7 +3,7 @@ ANSIBLE_ARGS ?=
 EXTRA_VARS ?=
 PLAYBOOK_CMD = ANSIBLE_CONFIG=$(ANSIBLE_CONFIG) ansible-playbook $(ANSIBLE_ARGS) $(EXTRA_VARS)
 
-.PHONY: deps docker traefik openviking hermes registry-login pull-w-bridge run-w-bridge run-campfire deploy-campfire deploy-all
+.PHONY: deps docker traefik openviking hermes registry-login pull-w-bridge run-w-bridge run-campfire deploy-campfire deploy-all storybook
 
 deps:
 	ansible-galaxy collection install -r requirements.yml
@@ -37,6 +37,9 @@ deploy-campfire:
 
 deploy-all:
 	$(PLAYBOOK_CMD) playbooks/site.yml
+
+storybook:
+	$(PLAYBOOK_CMD) playbooks/storybook.yml
 
 run-base-image:
 	docker run -d --name my-ubuntu --privileged --cgroupns=host dokken/ubuntu-26.04 sleep infinity
